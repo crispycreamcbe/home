@@ -18,7 +18,7 @@ function enquiryUrl(name){return "https://wa.me/919976422440?text="+encodeURICom
 function render(){
   const q=search.value.trim().toLowerCase();
   const list=products.filter(p=>(active==="All"||p.category===active)&&[p.name,p.category,p.desc].join(" ").toLowerCase().includes(q));
-  grid.innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-photo"><img loading="lazy" src="images/${p.image}" alt="${p.name}"></div><div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="product-bottom"><span class="tag">${p.tag}</span><a class="enquire" href="${enquiryUrl(p.name)}" target="_blank" rel="noopener">Enquire Now →</a></div></div></article>`).join(""):'<div class="empty">No products found. Try another search.</div>';
+  grid.innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-photo"><img loading="lazy" src="${p.image}" alt="${p.name}"></div><div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="product-bottom"><span class="tag">${p.tag}</span><a class="enquire" href="${enquiryUrl(p.name)}" target="_blank" rel="noopener">Enquire Now →</a></div></div></article>`).join(""):'<div class="empty">No products found. Try another search.</div>';
 }
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;active=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();});
 search.addEventListener("input",render);
