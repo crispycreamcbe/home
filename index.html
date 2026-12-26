@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff8eb">
+  <meta name="description" content="Explore Crispy Cream bread and bakery products for homes, shops and businesses in Coimbatore. Retail and wholesale enquiries welcome.">
+  <title>Crispy Cream | Bread & Bakery Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="identity" href="#home" aria-label="Crispy Cream home">
+    <img src="images/crispy-cream-logo.jpg" alt="Crispy Cream logo">
+    <span class="identity-copy"><strong>CRISPY CREAM<sup>®</sup></strong><small>Bread &amp; Bakery Products</small></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav id="nav">
+    <a class="active" href="#home">Home</a><a href="#products">Our Products</a><a href="#wholesale">Wholesale</a><a href="#about">About Us</a><a href="#contact">Contact Us</a>
+    <a class="whatsapp-nav" href="https://wa.me/919976422440" target="_blank" rel="noopener">◉ Enquiry on WhatsApp</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">FRESHLY BAKED • MADE TO SHARE</div>
+    <h1>Freshness in<br><em>Every Slice.</em></h1>
+    <p>Wholesome and delicious bread &amp; bakery products for homes, shops and businesses.</p>
+    <div class="hero-actions">
+      <a class="btn btn-red" href="#products">▣ &nbsp; Retail Supply</a>
+      <a class="btn btn-gold" href="#wholesale">▢ &nbsp; Wholesale Supply</a>
+    </div>
+  </div>
+  <div class="hero-photo"><img src="images/bread-hero.jpg" alt="Freshly sliced golden bread loaf"></div>
+</section>
+
+<section class="features" aria-label="Our values">
+  <div><span class="feature-icon">♧</span> Freshly Baked</div>
+  <div><span class="feature-icon gold">❧</span> Quality Ingredients</div>
+  <div><span class="feature-icon">♢</span> Hygienic Production</div>
+  <div><span class="feature-icon">♧</span> Retail &amp; Wholesale Supply</div>
+</section>
+
+<section class="products section" id="products">
+  <div class="section-title"><span></span><h2>Our Products</h2><span></span></div>
+  <p class="section-intro">Explore the Crispy Cream range. Find your favourites and enquire directly with our team.</p>
+  <div class="catalog-tools">
+    <div class="filters" id="filters">
+      <button class="filter active" data-category="All">All Products</button>
+      <button class="filter" data-category="Bread">Bread</button>
+      <button class="filter" data-category="Buns & Rolls">Buns &amp; Rolls</button>
+      <button class="filter" data-category="Bases & Others">Bases &amp; Others</button>
+      <button class="filter" data-category="Snacks">Snacks</button>
+    </div>
+    <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></label>
+  </div>
+  <div class="product-grid" id="productGrid" aria-live="polite"></div>
+</section>
+
+<section class="wholesale" id="wholesale">
+  <div><span class="eyebrow">FOR SHOPS, CAFÉS &amp; DISTRIBUTORS</span><h2>Looking for a bakery partner?</h2><p>Connect with us for retail and wholesale product enquiries.</p></div>
+  <a class="btn btn-light" href="https://wa.me/919976422440?text=Hello%20Crispy%20Cream%2C%20I%20would%20like%20to%20enquire%20about%20wholesale%20supply." target="_blank" rel="noopener">Enquire for Wholesale →</a>
+</section>
+
+<section class="about section" id="about">
+  <div class="about-photo"><img src="images/bread-hero.jpg" alt="Crispy Cream bakery product range"></div>
+  <div><span class="eyebrow">A LITTLE ABOUT US</span><h2>Made for the moments that matter.</h2><p>Crispy Cream brings together a range of bread and bakery products for families, retailers and food-service businesses. Explore our catalogue and contact us for product information and availability.</p></div>
+  <div class="customer-block"><div class="customer-icon">◇</div><div><h3>For Wholesale Customers</h3><p>Bulk supply enquiries for stores, supermarkets, hotels and food businesses.</p></div></div>
+  <div class="customer-block"><div class="customer-icon">🛒</div><div><h3>For Retail Customers</h3><p>Fresh bakery products for your home and everyday needs.</p></div></div>
+</section>
+
+<section class="contact section" id="contact">
+  <div><span class="eyebrow">LET'S TALK BAKERY</span><h2>Have a product enquiry?</h2><p>Whether you're buying for home, stocking a store or sourcing for your business, we'd be happy to hear from you.</p></div>
+  <div class="contact-card"><h3>Contact Crispy Cream</h3><a href="tel:+919976422440">☎ &nbsp; +91 99764 22440</a><a href="https://wa.me/919976422440" target="_blank" rel="noopener">◉ &nbsp; WhatsApp Enquiry</a><a href="mailto:CRISPYCREAMCBE@GMAIL.COM">✉ &nbsp; CRISPYCREAMCBE@GMAIL.COM</a><small>Coimbatore, Tamil Nadu</small></div>
+</section>
+</main>
+<footer><span>© <span id="year"></span> Crispy Cream. All rights reserved.</span><a href="#home">Back to top ↑</a></footer>
+<script src="script.js"></script>
+</body>
+</html>
