@@ -2,15 +2,15 @@ const products = [
   {name:"Milk Bread",category:"Bread",image:"milk-bread.jpg",desc:"Soft, fluffy and milk-rich bread with a mild, rich taste.",tag:"Multiple Sizes | Retail & Wholesale"},
   {name:"Sandwich Bread",category:"Bread",image:"sandwich-bread.jpg",desc:"Soft and even-textured bread, ideal for delicious sandwiches.",tag:"Regular / Large | Retail & Wholesale"},
   {name:"Wheat Bread",category:"Bread",image:"wheat-bread.jpg",desc:"Wholesome bread made with quality wheat.",tag:"High Fibre | Retail & Wholesale"},
-  {name:"Burger Buns",category:"Buns & Rolls",image:"burger-buns.jpg",desc:"Soft and fluffy buns, ideal for burgers and sandwiches.",tag:"Plain / Sesame | Retail & Wholesale"},
-  {name:"Pav",category:"Buns & Rolls",image:"pav.jpg",desc:"Traditional soft pav, perfect for vada pav, bhaji and more.",tag:"Standard Pack | Retail & Wholesale"},
-  {name:"Pizza Base",category:"Bases & Others",image:"pizza-base.jpg",desc:"Ready-to-use pizza bases for homemade or commercial pizzas.",tag:"Multiple Sizes | Retail & Wholesale"},
-  {name:"Cream Bun",category:"Buns & Rolls",image:"cream-bun.jpg",desc:"Soft, sweet bun filled with rich and creamy vanilla cream.",tag:"Classic Treat | Retail Supply"},
-  {name:"Jam Bun",category:"Buns & Rolls",image:"jam-bun.jpg",desc:"Soft and spongy bun with delicious fruit jam filling.",tag:"Fruit Jam Filled | Retail Supply"},
+  {name:"Jumbo Sandwich Bread",category:"Bread",image:"jumbo-sandwich-bread.jpg",desc:"Jumbo-sized sandwich bread with a soft texture, ideal for generous sandwiches.",tag:"Jumbo Pack | Retail & Wholesale"},
+  {name:"Pav",category:"Buns & Rolls",image:"pav.webp",desc:"Traditional soft pav, perfect for vada pav, bhaji and more.",tag:"Standard Pack | Retail & Wholesale"},
+  {name:"Pizza Base",category:"Bases & Others",image:"pizza-base.webp",desc:"Ready-to-use pizza bases for homemade or commercial pizzas.",tag:"Multiple Sizes | Retail & Wholesale"},
+  {name:"Mini Bun",category:"Buns & Rolls",image:"mini-bun.webp",desc:"Soft, bite-sized buns, perfect for snacks and sharing.",tag:"Mini Pack | Retail Supply"},
+  {name:"Cream Bun",category:"Buns & Rolls",image:"cream-bun.webp",desc:"Soft, sweet bun filled with rich and creamy vanilla cream.",tag:"Classic Treat | Retail Supply"},
   {name:"Fruit Bun",category:"Buns & Rolls",image:"fruit-bun.jpg",desc:"Soft and tasty bun enriched with a mix of fruit bits.",tag:"Classic Fruit Mix | Retail Supply"},
-  {name:"Coconut Bun",category:"Buns & Rolls",image:"coconut-bun.jpg",desc:"Soft and aromatic bun topped and filled with delicious coconut.",tag:"With Coconut | Retail Supply"},
+  {name:"Coconut Bun",category:"Buns & Rolls",image:"coconut-bun.webp",desc:"Soft and aromatic bun topped and filled with delicious coconut.",tag:"With Coconut | Retail Supply"},
   {name:"Rusk",category:"Snacks",image:"rusk.jpg",desc:"Crispy, crunchy and delicious, perfect for tea time.",tag:"Classic Rusk | Retail & Wholesale"},
-  {name:"Sweet Buns",category:"Buns & Rolls",image:"sweet-buns.jpg",desc:"Soft and delightful sweet buns, a bakery favourite.",tag:"Sugar Topped | Retail Supply"}
+  {name:"Bread Crumbs",category:"Snacks",image:"bread-crumbs.jpg",desc:"Golden, finely textured bread crumbs for crisp coating and delicious recipes.",tag:"Retail & Wholesale"},
 ];
 const grid=document.getElementById("productGrid"), search=document.getElementById("searchInput");
 let active="All";
@@ -18,7 +18,7 @@ function enquiryUrl(name){return "https://wa.me/919976422440?text="+encodeURICom
 function render(){
   const q=search.value.trim().toLowerCase();
   const list=products.filter(p=>(active==="All"||p.category===active)&&[p.name,p.category,p.desc].join(" ").toLowerCase().includes(q));
-  grid.innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-photo"><img loading="lazy" src="${p.image}" alt="${p.name}"></div><div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="product-bottom"><span class="tag">${p.tag}</span><a class="enquire" href="${enquiryUrl(p.name)}" target="_blank" rel="noopener">Enquire Now →</a></div></div></article>`).join(""):'<div class="empty">No products found. Try another search.</div>';
+  grid.innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-photo ${p.name === "Milk Bread" ? "milk-bread-photo" : p.name === "Wheat Bread" ? "wheat-bread-photo" : p.name === "Sandwich Bread" ? "sandwich-bread-photo" : p.name === "Jumbo Sandwich Bread" ? "jumbo-sandwich-bread-photo" : p.name === "Pav" ? "pav-photo" : p.name === "Pizza Base" ? "pizza-base-photo" : p.name === "Coconut Bun" ? "coconut-bun-photo" : p.name === "Cream Bun" ? "cream-bun-photo" : p.name === "Mini Bun" ? "mini-bun-photo" : p.name === "Rusk" ? "rusk-photo" : p.name === "Bread Crumbs" ? "bread-crumbs-photo" : ""}"><img loading="lazy" src="${p.image}" alt="${p.name}"></div><div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="product-bottom"><span class="tag">${p.tag}</span><a class="enquire" href="${enquiryUrl(p.name)}" target="_blank" rel="noopener">Enquire Now →</a></div></div></article>`).join(""):'<div class="empty">No products found. Try another search.</div>';
 }
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;active=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();});
 search.addEventListener("input",render);
