@@ -38,3 +38,7 @@
 
 .product-photo.bread-crumbs-photo{background:#fff}
 .product-photo.bread-crumbs-photo img{object-fit:contain;object-position:center;padding:3px}
+
+/* Use the complete uploaded Crispy Cream logo in the website header. */
+.identity img{width:76px;height:72px;object-fit:contain;flex:0 0 auto}
+.identity-copy small{font-size:15px}
